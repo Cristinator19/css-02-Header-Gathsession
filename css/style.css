@@ -221,3 +221,46 @@ a:focus-visible {
     /* La palabra más larga determina el ancho de cada etiqueta. */
     width: min-content;
 }
+
+/* Galería de retratos */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 240px);
+    /* Dos filas y su separación suman los 509 px de un retrato alto. */
+    grid-template-rows: 240px 237px 240px;
+    gap: var(--separacion);
+    justify-content: end;
+}
+
+.galeria img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* Primera columna: el retrato alto ocupa las dos primeras filas. */
+.gorro-naranja {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.pelirroja {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+/* Segunda columna: invertimos el orden de los tamaños. */
+.jersey-rosa {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.gafas-naranjas {
+    grid-column: 2;
+    grid-row: 2 / 4;
+}
+
+/* Reservamos toda la tercera columna para centrar el último retrato. */
+.gafas-blancas {
+    grid-column: 3;
+    grid-row: 1 / -1;
+}
