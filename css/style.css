@@ -83,7 +83,7 @@ img {
     opacity: 0.8;
 }
 
-.cabecera a:focus-visible {
+a:focus-visible {
     outline: 2px solid var(--color-blanco);
     outline-offset: 6px;
 }
@@ -145,4 +145,79 @@ img {
     font-size: 24px;
     line-height: 40px;
     color: var(--color-gris);
+}
+
+/* Acciones de la presentación */
+.acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--separacion);
+    font-size: 18px;
+}
+
+.boton-principal {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 240px;
+    min-height: 60px;
+    font-weight: 500;
+    background-color: var(--color-rosa);
+    /* Solo la esquina inferior izquierda queda recta. */
+    border-radius: var(--radio-pequeno) var(--radio-pequeno) var(--radio-pequeno) 0;
+    box-shadow: 0 24px 50px rgb(0 0 0 / 15%);
+    transition: background-color 200ms;
+}
+
+.boton-principal:hover,
+.boton-principal:focus-visible {
+    background-color: #b82058;
+}
+
+.enlace-detalles {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.enlace-detalles img {
+    transition: transform 200ms;
+}
+
+.enlace-detalles:hover img,
+.enlace-detalles:focus-visible img {
+    transform: translateX(4px);
+}
+
+/* Características de la comunidad */
+.caracteristicas {
+    display: flex;
+    gap: 48px;
+    margin-top: 144px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.caracteristicas li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.caracteristicas img {
+    /* Con border-box, los 12 px de cada lado dejan 40 px para el SVG. */
+    width: 64px;
+    height: 64px;
+    padding: 12px;
+    background-color: rgb(255 255 255 / 12.5%);
+    border-radius: var(--radio-pequeno);
+}
+
+.caracteristicas span {
+    /* La palabra más larga determina el ancho de cada etiqueta. */
+    width: min-content;
 }
