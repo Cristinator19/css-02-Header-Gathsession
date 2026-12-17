@@ -45,8 +45,104 @@
 
 body {
     font-family: "Poppins", sans-serif;
+    line-height: 1.5;
+    background-color: var(--color-fondo);
+    color: var(--color-blanco);
 }
 
-h1 {
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* La cabecera y el hero comparten los mismos márgenes laterales. */
+.cabecera,
+.hero {
+    width: 90%;
+    max-width: var(--ancho-contenedor);
+    margin-inline: auto;
+}
+
+/* Cabecera y navegación */
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 42px;
+    /* En el diseño, el menú termina antes del borde derecho de la galería. */
+    padding-right: 104px;
+}
+
+.cabecera > a:hover {
+    opacity: 0.8;
+}
+
+.cabecera a:focus-visible {
+    outline: 2px solid var(--color-blanco);
+    outline-offset: 6px;
+}
+
+.menu {
+    display: flex;
+    gap: 48px;
+    font-size: 18px;
+    color: var(--color-gris);
+}
+
+.menu a {
+    position: relative;
+    display: block;
+}
+
+.menu a[aria-current="page"],
+.menu a:hover,
+.menu a:focus-visible {
+    color: var(--color-blanco);
+}
+
+/* La línea se dibuja debajo del enlace sin desplazar el menú. */
+.menu a[aria-current="page"]::after,
+.menu a:hover::after,
+.menu a:focus-visible::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 9px);
+    left: 0;
+    width: 32px;
+    height: 4px;
+    background-color: var(--color-rosa);
+    border-radius: 2px;
+}
+
+/* El texto y la galería comparten el espacio disponible. */
+.hero {
+    display: grid;
+    grid-template-columns: 760fr 808fr;
+    gap: var(--separacion);
+    margin-top: 58px;
+}
+
+.presentacion {
+    padding-top: 50px;
+}
+
+/* Con Poppins a 78 px, la última línea del título cabe en la columna. */
+.presentacion h1 {
+    font-size: 78px;
     font-weight: 700;
+    line-height: 101px;
+}
+
+.presentacion p {
+    max-width: 640px;
+    margin-block: 16px var(--separacion);
+    font-size: 24px;
+    line-height: 40px;
+    color: var(--color-gris);
 }
