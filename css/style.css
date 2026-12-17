@@ -61,16 +61,11 @@ img {
     height: auto;
 }
 
-/* La cabecera y el hero comparten los mismos márgenes laterales. */
-.cabecera,
-.hero {
+/* Cabecera y navegación */
+.cabecera {
     width: 90%;
     max-width: var(--ancho-contenedor);
     margin-inline: auto;
-}
-
-/* Cabecera y navegación */
-.cabecera {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -126,6 +121,10 @@ a:focus-visible {
     grid-template-columns: 760fr 808fr;
     gap: var(--separacion);
     margin-top: 58px;
+    /* El contenido se alinea con la cabecera, pero los círculos llegan al borde. */
+    padding-inline: max(5%, (100% - var(--ancho-contenedor)) / 2);
+    padding-bottom: 117px;
+    overflow: clip;
 }
 
 .presentacion {
@@ -224,12 +223,37 @@ a:focus-visible {
 
 /* Galería de retratos */
 .galeria {
+    position: relative; /*convierte la galería en la referencia para posicionar los círculos.*/
+    isolation: isolate; /*crea un contexto de apilamiento independiente para controlar las capas    */
     display: grid;
     grid-template-columns: repeat(3, 240px);
     /* Dos filas y su separación suman los 509 px de un retrato alto. */
     grid-template-rows: 240px 237px 240px;
     gap: var(--separacion);
     justify-content: end;
+}
+
+/* Los círculos quedan detrás de las fotos sin ocupar celdas del Grid. */
+.galeria::before,
+.galeria::after {
+    content: "";
+    position: absolute;
+    z-index: -1; /*Lo coloca detrás de las fotografías*/
+    aspect-ratio: 1;
+    border: 1px solid rgb(225 225 225 / 25%); /*	Dibuja una línea gris semitransparente*/
+    border-radius: 50%;
+}
+
+.galeria::before {
+    width: 1102px;
+    top: 89px;
+    right: -313px;
+}
+
+.galeria::after {
+    width: 850px;
+    top: 366px;
+    right: -307px;
 }
 
 .galeria img {
@@ -270,4 +294,161 @@ a:focus-visible {
     grid-column: 3;
     grid-row: 1 / -1;
     align-self: center;
+}
+
+/* En pantallas más estrechas, la galería conserva las proporciones del PDF. */
+@media (max-width: 1800px) {
+    .cabecera {
+        padding: 32px 0;
+    }
+
+    .hero {
+        margin-top: 32px;
+        padding-bottom: 64px;
+        align-items: center;
+    }
+
+    .presentacion {
+        padding-top: 0;
+    }
+
+    .presentacion h1 {
+        font-size: 4.25vw;
+        line-height: 1.25;
+    }
+
+    .presentacion p {
+        font-size: clamp(18px, 1.35vw, 24px);
+        line-height: 1.6;
+    }
+
+    .caracteristicas {
+        margin-top: 5vw;
+        gap: 2vw;
+        font-size: clamp(14px, 1vw, 18px);
+    }
+
+    .caracteristicas li {
+        gap: 10px;
+    }
+
+    .caracteristicas img {
+        width: clamp(44px, 3.6vw, 64px);
+        height: auto;
+        padding: 8px;
+    }
+
+    .galeria {
+        width: 100%;
+        max-width: 784px;
+        justify-self: end;
+        aspect-ratio: 784 / 781;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: 240fr 237fr 240fr;
+        gap: 4.1%;
+    }
+
+    .galeria img {
+        width: 100%;
+        min-height: 0;
+        border-radius: 37.5% / 17.68%;
+    }
+
+    .galeria .pelirroja,
+    .galeria .jersey-rosa {
+        border-radius: 37.5%;
+    }
+
+    .galeria::before {
+        width: 140%;
+        top: 11%;
+        right: -40%;
+    }
+
+    .galeria::after {
+        width: 108%;
+        top: 47%;
+        right: -39%;
+    }
+}
+
+/* El texto y la galería se apilan, pero los retratos mantienen sus tres columnas. */
+@media (max-width: 1100px) {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 48px;
+    }
+
+    .presentacion {
+        width: 100%;
+        max-width: 784px;
+        text-align: center;
+    }
+
+    .presentacion h1 {
+        font-size: clamp(32px, 7vw, 64px);
+        text-wrap: balance;
+    }
+
+    .presentacion p {
+        margin-inline: auto;
+    }
+
+    .menu,
+    .acciones,
+    .caracteristicas {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .caracteristicas {
+        margin-top: 36px;
+    }
+
+    .galeria {
+        justify-self: center;
+    }
+}
+
+@media (max-width: 800px) {
+    .cabecera {
+        flex-direction: column;
+        gap: 24px;
+        padding-block: 24px;
+    }
+
+    .menu {
+        font-size: 16px;
+    }
+
+    .caracteristicas li {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    .menu,
+    .acciones,
+    .caracteristicas {
+        column-gap: 12px;
+        font-size: 14px;
+    }
+
+    .acciones {
+        flex-direction: column;
+        row-gap: 8px;
+        font-size: 16px;
+    }
+
+    .caracteristicas {
+        font-size: 12px;
+    }
+
+    .hero {
+        margin-top: 16px;
+        gap: 32px;
+        padding-bottom: 32px;
+    }
 }
