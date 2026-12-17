@@ -235,32 +235,39 @@ a:focus-visible {
 .galeria img {
     max-height: 100%;
     object-fit: contain;
+    border-radius: var(--radio-retrato);
 }
 
 /* Primera columna: el retrato alto ocupa las dos primeras filas. */
 .gorro-naranja {
+    background-color: var(--color-morado);
     grid-column: 1;
     grid-row: 1 / 3;
 }
 
 .pelirroja {
+    background-color: var(--color-rosa);
     grid-column: 1;
     grid-row: 3;
 }
 
 /* Segunda columna: invertimos el orden de los tamaños. */
 .jersey-rosa {
+    background-color: var(--color-turquesa);
     grid-column: 2;
     grid-row: 1;
 }
 
 .gafas-naranjas {
+    background-color: var(--color-naranja);
     grid-column: 2;
     grid-row: 2 / 4;
 }
 
 /* Reservamos toda la tercera columna para centrar el último retrato. */
 .gafas-blancas {
+    background-color: var(--color-amarillo);
     grid-column: 3;
     grid-row: 1 / -1;
+    align-self: center;
 }
