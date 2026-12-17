@@ -1,0 +1,52 @@
+/* El navegador elige el archivo de Poppins según el peso del texto. */
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/poppins-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/poppins-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Poppins";
+    src: url("../assets/fonts/poppins-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    /* Colores generales */
+    --color-fondo: #2b2d38;
+    --color-blanco: #ffffff;
+    --color-gris: #ababab;
+    --color-rosa: #db2a6b;
+
+    /* La galería también reutiliza el rosa del botón principal. */
+    --color-morado: #6e1fed;
+    --color-turquesa: #60d3d9;
+    --color-naranja: #ff7e29;
+    --color-amarillo: #f4b840;
+
+    /* Medidas compartidas */
+    --ancho-contenedor: 1600px;
+    --separacion: 32px;
+    --radio-pequeno: 16px;
+    --radio-retrato: 90px;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+}
+
+h1 {
+    font-weight: 700;
+}
